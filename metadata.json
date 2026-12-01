@@ -1,0 +1,8 @@
+{
+  "name": "Didactec",
+  "description": "Grupo de investigación Didáctica de la Tecnología – DIDACTEC",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

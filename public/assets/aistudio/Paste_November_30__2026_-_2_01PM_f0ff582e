@@ -1,0 +1,993 @@
+
+import React, { useState, useEffect } from "react";
+
+const blue = "#17618F";
+const lightBlue = "#E8F4FC";
+
+const slides = [
+  {
+    section: "Presentación",
+    title: "Maestría en Educación en Tecnología",
+    subtitle: "Universidad Distrital Francisco José de Caldas",
+    type: "cover"
+  },
+  {
+    section: "Programa",
+    title: "Información general",
+    subtitle: "Conoce las características principales del programa",
+    type: "info"
+  },
+  {
+    section: "Programa",
+    title: "Nuestra identidad",
+    subtitle: "Misión y visión institucional",
+    type: "identity"
+  },
+  {
+    section: "Programa",
+    title: "Objetivos de formación",
+    subtitle: "Propósitos que orientan nuestro proyecto académico",
+    type: "objectives"
+  },
+  {
+    section: "Perfiles",
+    title: "Perfil del aspirante",
+    subtitle: "¿A quién está dirigida la maestría?",
+    type: "aspirant"
+  },
+  {
+    section: "Perfiles",
+    title: "Perfil del egresado",
+    subtitle: "Competencias para transformar la educación",
+    type: "graduate"
+  },
+  {
+    section: "Formación",
+    title: "Estructura curricular",
+    subtitle: "Un recorrido académico de cuatro semestres",
+    type: "curriculum"
+  },
+  {
+    section: "Comunidad",
+    title: "Comunidad académica",
+    subtitle: "Docentes que acompañan la formación",
+    type: "teachers"
+  },
+  {
+    section: "Comunidad",
+    title: "Nuestra comunidad estudiantil",
+    subtitle: "Estudiantes y egresados",
+    type: "community"
+  },
+  {
+    section: "Investigación",
+    title: "DIDACTEC",
+    subtitle: "Grupo de investigación en Didáctica de la Tecnología",
+    type: "group"
+  },
+  {
+    section: "Investigación",
+    title: "Líneas de investigación",
+    subtitle: "Campos para explorar, investigar e innovar",
+    type: "research"
+  },
+  {
+    section: "Cierre",
+    title: "Transformar la educación desde la tecnología",
+    subtitle: "Maestría en Educación en Tecnología",
+    type: "closing"
+  }
+];
+
+const faculty = [
+  ["Adriana Yamile Suárez Reina", "Doctora en Ciencias del Lenguaje"],
+  ["Patricia Téllez López", "Magíster en Educación en Tecnología"],
+  ["Carlos Augusto Osorio Marulanda", "Doctor en Filosofía"],
+  ["Diana del Socorro Daza Ardila", "Doctora en Desarrollo Sostenible"],
+  ["Piedad Ramírez Pardo", "Doctora en Educación"],
+  ["Martha Bonilla Estévez", "Magíster en Desarrollo Educativo y Social"],
+  ["Oscar Jardey Suárez", "Doctor en Ciencia Física Educativa"],
+  ["Jhon Alexander Pulido Varela", "Doctor en Educación"],
+  ["Sandra Patricia Quitián", "Doctora en Tecnología Educativa"],
+  ["Liliana Cadena Montenegro", "Magíster en Educación en Tecnología"],
+  ["Nelson Otálora Porras", "Magíster en Desarrollo Educativo y Social"],
+  ["John Jairo Páez Rodríguez", "Doctor en Ingeniería"],
+  ["Ruth Molina Vásquez", "Doctora en Educación"],
+  ["Antonio Quintana Ramírez", "Doctor en Educación"]
+];
+
+const semesters = [
+  {
+    name: "Semestre 01",
+    subjects: [
+      "Pedagogía y Tecnología",
+      "Filosofía de la Tecnología",
+      "Uso Didáctico de las TIC",
+      "Trabajo de Grado"
+    ]
+  },
+  {
+    name: "Semestre 02",
+    subjects: [
+      "Didáctica de la Tecnología",
+      "Cibercultura",
+      "Entornos Virtuales de Aprendizaje",
+      "Profundización",
+      "IA en Educación"
+    ]
+  },
+  {
+    name: "Semestre 03",
+    subjects: [
+      "Narrativas Transmedia",
+      "STEM y Educación en Tecnología",
+      "Tecnología, Sociedad y Cultura",
+      "Tesis I"
+    ]
+  },
+  {
+    name: "Semestre 04",
+    subjects: [
+      "Participación en Comunidades Académicas",
+      "Tesis II"
+    ]
+  }
+];
+
+const graduateData = [
+  { year: "2017", value: 2 },
+  { year: "2018", value: 24 },
+  { year: "2019", value: 32 },
+  { year: "2020", value: 43 },
+  { year: "2022", value: 56 },
+  { year: "2023", value: 45 },
+  { year: "2024", value: 50 },
+  { year: "2025", value: 19 },
+  { year: "2026", value: 17 }
+];
+
+function Card({ children, className = "" }) {
+  return <div className={`card ${className}`}>{children}</div>;
+}
+
+function Header({ slide, index }) {
+  return (
+    <header className="slide-header">
+      <div className="eyebrow">
+        UNIVERSIDAD DISTRITAL FRANCISCO JOSÉ DE CALDAS
+      </div>
+      <div className="slide-number">
+        {String(index + 1).padStart(2, "0")} / 12
+      </div>
+      <div className="header-line" />
+      <div className="section-label">{slide.section}</div>
+      <h1>{slide.title}</h1>
+      <p className="subtitle">{slide.subtitle}</p>
+    </header>
+  );
+}
+
+function Cover() {
+  return (
+    <div className="cover">
+      <div className="cover-content">
+        <div className="eyebrow">UNIVERSIDAD DISTRITAL</div>
+        <div className="cover-line" />
+        <p className="cover-pre">FORMACIÓN · INVESTIGACIÓN · INNOVACIÓN</p>
+        <h1>
+          MAESTRÍA EN
+          <br />
+          <span>EDUCACIÓN EN</span>
+          <br />
+          TECNOLOGÍA
+        </h1>
+        <p className="cover-description">
+          Una perspectiva pedagógica, crítica y humanística
+          de la tecnología.
+        </p>
+        <div className="cover-footer">
+          <span>PROGRAMA DE POSGRADO</span>
+          <span>BOGOTÁ D.C. · COLOMBIA</span>
+        </div>
+      </div>
+      <div className="cover-art">
+        <div className="orbit orbit-one" />
+        <div className="orbit orbit-two" />
+        <div className="orbit orbit-three" />
+        <div className="central-node">EDU<br />TECH</div>
+        <div className="node node-one">AI</div>
+        <div className="node node-two">STEM</div>
+        <div className="node node-three">01</div>
+        <div className="node node-four">+</div>
+      </div>
+    </div>
+  );
+}
+
+function Info() {
+  const items = [
+    ["TÍTULO", "Magíster en Educación en Tecnología"],
+    ["MODALIDAD", "Virtual"],
+    ["DURACIÓN", "37 créditos"],
+    ["SNIES", "104078"],
+    ["CREACIÓN", "Acuerdo 04 de 2014"],
+    ["REGISTRO", "Resolución 013997 de 2021"],
+    ["HORARIO", "Encuentros sincrónicos"],
+    ["UBICACIÓN", "Bogotá D.C."]
+  ];
+
+  return (
+    <div className="grid info-grid">
+      {items.map(([label, value]) => (
+        <Card key={label}>
+          <span className="card-label">{label}</span>
+          <h3>{value}</h3>
+          <div className="mini-line" />
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function Identity() {
+  return (
+    <div className="grid two-columns">
+      <Card className="feature-card">
+        <span className="number">01</span>
+        <h2>Misión</h2>
+        <p>
+          Consolidarse como una escuela de excelencia en la formación
+          de magísteres en Educación en Tecnología, fortaleciendo el
+          desarrollo curricular y pedagógico, promoviendo la
+          integración tecnológica en los procesos educativos y
+          fomentando la innovación curricular.
+        </p>
+      </Card>
+      <Card className="feature-card blue-card">
+        <span className="number">02</span>
+        <h2>Visión</h2>
+        <p>
+          Construir una perspectiva humanística de la tecnología,
+          concebida como un saber al servicio de la formación,
+          cualificando los procesos académicos y fortaleciendo
+          la investigación y la innovación educativa.
+        </p>
+      </Card>
+    </div>
+  );
+}
+
+function Objectives() {
+  const objectives = [
+    "Cualificar profesionales para la investigación y la innovación en Pedagogía de la Tecnología.",
+    "Desarrollar conocimientos, actitudes y valores para la producción de conocimiento en Educación en Tecnología.",
+    "Promover la incorporación del componente tecnológico en los procesos pedagógicos y la innovación curricular.",
+    "Consolidar una comunidad académica de investigadores y docentes innovadores."
+  ];
+
+  return (
+    <div className="objective-list">
+      {objectives.map((item, i) => (
+        <Card className="objective" key={i}>
+          <div className="objective-number">PF0{i + 1}</div>
+          <p>{item}</p>
+          <span className="arrow">↗</span>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function Aspirant() {
+  return (
+    <div className="two-columns">
+      <Card className="large-card">
+        <div className="illustration-icon">01</div>
+        <h2>¿Quién puede ingresar?</h2>
+        <p>
+          Profesionales de diversas áreas interesados en integrar
+          las Tecnologías de la Información y la Comunicación
+          en sus prácticas educativas.
+        </p>
+      </Card>
+      <Card className="large-card">
+        <h2>Intereses de formación</h2>
+        {[
+          "Paradigmas epistemológicos de la Educación en Tecnología",
+          "Enfoques pedagógicos y didácticos",
+          "Tecnologías digitales y sistemas tecnológicos",
+          "Filosofía, sociedad y cultura"
+        ].map((x, i) => (
+          <div className="check-item" key={i}>
+            <span>✓</span>{x}
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}
+
+function Graduate() {
+  const competencies = [
+    "Formular proyectos de profundización para resolver problemas de aprendizaje.",
+    "Integrar saberes teóricos en propuestas de Educación en Tecnología.",
+    "Diseñar propuestas pedagógicas y didácticas con tecnología.",
+    "Desarrollar metodologías de profundización e integración tecnológica.",
+    "Liderar procesos académicos y comunidades de conocimiento.",
+    "Asumir compromisos éticos en los proyectos desarrollados.",
+    "Reconocer la tecnología como proceso instrumental, sistémico, social y cultural."
+  ];
+
+  const fields = [
+    "Docencia en educación básica, media y superior",
+    "Investigación académica",
+    "Diseño de Entornos Virtuales de Aprendizaje",
+    "Desarrollo de Recursos Educativos Digitales",
+    "Gestión de proyectos educativos",
+    "Liderazgo de comunidades de práctica",
+    "Formación de formadores"
+  ];
+
+  return (
+    <div className="two-columns">
+      <Card>
+        <h2>Competencias</h2>
+        {competencies.map((x, i) => (
+          <div className="list-row" key={i}>
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            {x}
+          </div>
+        ))}
+      </Card>
+      <Card>
+        <h2>Campos de desempeño</h2>
+        {fields.map((x, i) => (
+          <div className="check-item" key={i}>
+            <span>↗</span>{x}
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}
+
+function Curriculum() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <div className="curriculum">
+      <div className="semester-tabs">
+        {semesters.map((s, i) => (
+          <button
+            key={i}
+            className={active === i ? "semester-tab active" : "semester-tab"}
+            onClick={() => setActive(i)}
+          >
+            {s.name}
+          </button>
+        ))}
+      </div>
+      <Card className="semester-content">
+        <div className="semester-heading">
+          <div>
+            <span className="card-label">PLAN DE ESTUDIOS</span>
+            <h2>{semesters[active].name}</h2>
+          </div>
+          <span className="semester-count">
+            {semesters[active].subjects.length} asignaturas
+          </span>
+        </div>
+        <div className="subject-grid">
+          {semesters[active].subjects.map((subject, i) => (
+            <div className="subject" key={i}>
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              <strong>{subject}</strong>
+            </div>
+          ))}
+        </div>
+        <div className="semester-navigation">
+          <button
+            onClick={() => setActive(Math.max(0, active - 1))}
+            disabled={active === 0}
+          >← Anterior</button>
+          <button
+            onClick={() => setActive(Math.min(3, active + 1))}
+            disabled={active === 3}
+          >Siguiente →</button>
+        </div>
+      </Card>
+      <p className="small-note">
+        Estructura curricular organizada en cuatro semestres.
+      </p>
+    </div>
+  );
+}
+
+function Teachers() {
+  return (
+    <div className="teachers-grid">
+      {faculty.map(([name, degree], i) => (
+        <Card className="teacher" key={name}>
+          <div className="teacher-avatar">
+            {name.split(" ").slice(0, 2).map(x => x[0]).join("")}
+          </div>
+          <div>
+            <strong>{name}</strong>
+            <p>{degree}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function Community() {
+  return (
+    <div className="community-layout">
+      <Card className="stat-card">
+        <span className="card-label">ESTUDIANTES ACTIVOS</span>
+        <strong className="big-number">129</strong>
+        <p>Estudiantes activos reportados en el documento.</p>
+      </Card>
+      <Card className="chart-card">
+        <span className="card-label">EGRESADOS POR AÑO</span>
+        <h2>Trayectoria de egresados</h2>
+        <div className="chart">
+          {graduateData.map(d => (
+            <div className="bar-column" key={d.year}>
+              <span className="bar-value">{d.value}</span>
+              <div
+                className="bar"
+                style={{ height: `${(d.value / 56) * 150}px` }}
+              />
+              <span className="bar-year">{d.year}</span>
+            </div>
+          ))}
+        </div>
+        <p className="small-note">
+          Cifras reportadas por año en el documento fuente.
+          El año 2021 no presenta un registro en esta relación.
+        </p>
+      </Card>
+    </div>
+  );
+}
+
+function Group() {
+  return (
+    <div className="two-columns">
+      <Card className="group-highlight">
+        <span className="card-label">GRUPO DE INVESTIGACIÓN</span>
+        <div className="group-symbol">D</div>
+        <h2>DIDACTEC</h2>
+        <p>Didáctica de la Tecnología</p>
+        <div className="group-stats">
+          <div><strong>1999</strong><span>Conformación</span></div>
+          <div><strong>A</strong><span>Categoría Minciencias</span></div>
+        </div>
+        <p className="small-note">
+          Clasificación según la convocatoria 2024.
+        </p>
+      </Card>
+      <Card>
+        <h2>Ámbitos de trabajo</h2>
+        {[
+          "Currículo para la tecnología",
+          "Formación de docentes",
+          "Modelos pedagógicos y ambientes de aprendizaje",
+          "Planeación y evaluación curricular",
+          "Diseño de espacios y materiales didácticos",
+          "Estrategias pedagógicas innovadoras",
+          "Formación para educación básica y media"
+        ].map((x, i) => (
+          <div className="check-item" key={i}>
+            <span>✓</span>{x}
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}
+
+function Research() {
+  const lines = [
+    {
+      title: "Educación en medios virtuales",
+      desc: "Estudia procesos educativos mediante tecnologías digitales, plataformas virtuales y sistemas de aprendizaje electrónico.",
+      topics: [
+        "Aprendizaje en red y comunidades de conocimiento",
+        "Entornos virtuales de aprendizaje",
+        "Educación virtual y calidad educativa",
+        "Inteligencia artificial en educación",
+        "Inclusión, accesibilidad y equidad digital",
+        "Violencia en internet, ciberacoso y seguridad digital"
+      ]
+    },
+    {
+      title: "Didáctica de la tecnología",
+      desc: "Se enfoca en las estrategias pedagógicas y didácticas para facilitar la enseñanza y el aprendizaje de la tecnología.",
+      topics: [
+        "Actividades Tecnológicas Escolares",
+        "Enseñanza y aprendizaje de la tecnología",
+        "Pensamiento tecnológico y computacional",
+        "Robótica educativa",
+        "STEM: ciencia, tecnología, ingeniería y matemáticas"
+      ]
+    }
+  ];
+
+  return (
+    <div className="two-columns">
+      {lines.map((line, i) => (
+        <Card className="research-card" key={i}>
+          <span className="number">0{i + 1}</span>
+          <h2>{line.title}</h2>
+          <p>{line.desc}</p>
+          <div className="topic-list">
+            {line.topics.map((topic, j) => (
+              <div key={j}>• {topic}</div>
+            ))}
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function Closing() {
+  return (
+    <div className="closing">
+      <div className="closing-decoration">MET</div>
+      <span className="eyebrow">UNIVERSIDAD DISTRITAL</span>
+      <h1>
+        La tecnología
+        <br />
+        también se educa.
+      </h1>
+      <p>
+        Investigación, pedagogía e innovación para
+        transformar los procesos educativos.
+      </p>
+      <div className="cover-line" />
+      <strong>MAESTRÍA EN EDUCACIÓN EN TECNOLOGÍA</strong>
+    </div>
+  );
+}
+
+function SlideContent({ slide }) {
+  switch (slide.type) {
+    case "cover": return <Cover />;
+    case "info": return <Info />;
+    case "identity": return <Identity />;
+    case "objectives": return <Objectives />;
+    case "aspirant": return <Aspirant />;
+    case "graduate": return <Graduate />;
+    case "curriculum": return <Curriculum />;
+    case "teachers": return <Teachers />;
+    case "community": return <Community />;
+    case "group": return <Group />;
+    case "research": return <Research />;
+    case "closing": return <Closing />;
+    default: return null;
+  }
+}
+
+export default function App() {
+  const [current, setCurrent] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const slide = slides[current];
+
+  const next = () => setCurrent(v => Math.min(slides.length - 1, v + 1));
+  const previous = () => setCurrent(v => Math.max(0, v - 1));
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") previous();
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
+
+  const fullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  };
+
+  return (
+    <main className="app">
+      <style>{styles}</style>
+
+      <nav className="topbar">
+        <div className="brand">
+          <div className="brand-mark">UD</div>
+          <div>
+            <strong>MAESTRÍA EN EDUCACIÓN EN TECNOLOGÍA</strong>
+            <span>UNIVERSIDAD DISTRITAL</span>
+          </div>
+        </div>
+
+        <div className="top-actions">
+          <button onClick={() => setMenuOpen(!menuOpen)}>
+            ☰ <span>Contenido</span>
+          </button>
+          <button onClick={fullscreen}>⛶ <span>Pantalla completa</span></button>
+        </div>
+      </nav>
+
+      {menuOpen && (
+        <div className="menu-panel">
+          <div className="menu-title">
+            CONTENIDO
+            <button onClick={() => setMenuOpen(false)}>✕</button>
+          </div>
+          {slides.map((s, i) => (
+            <button
+              className={current === i ? "menu-item selected" : "menu-item"}
+              key={i}
+              onClick={() => {
+                setCurrent(i);
+                setMenuOpen(false);
+              }}
+            >
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {s.title}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <section className="presentation">
+        {current !== 0 && current !== 11 && (
+          <Header slide={slide} index={current} />
+        )}
+
+        <div className={`slide-body ${current === 0 || current === 11 ? "special" : ""}`}>
+          <SlideContent slide={slide} />
+        </div>
+      </section>
+
+      <footer className="controls">
+        <button onClick={previous} disabled={current === 0}>
+          ← Anterior
+        </button>
+
+        <div className="progress-area">
+          <div className="progress-label">
+            <span>{String(current + 1).padStart(2, "0")}</span>
+            <span>{String(slides.length).padStart(2, "0")}</span>
+          </div>
+          <div className="progress-track">
+            <div
+              className="progress-fill"
+              style={{ width: `${((current + 1) / slides.length) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        <button onClick={next} disabled={current === slides.length - 1}>
+          Siguiente →
+        </button>
+      </footer>
+    </main>
+  );
+}
+
+const styles = `
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #eaf0f5;
+  font-family: Inter, Arial, sans-serif;
+  color: #183b55;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #e1eaf1;
+  position: relative;
+  z-index: 5;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  background: #17618f;
+  color: white;
+  font-weight: 800;
+  padding: 12px;
+  border-radius: 9px;
+}
+.brand strong, .brand span { display: block; }
+.brand strong { font-size: 11px; letter-spacing: .5px; }
+.brand span { font-size: 9px; color: #7891a4; margin-top: 5px; }
+
+.top-actions { display: flex; gap: 10px; }
+.top-actions button {
+  background: white;
+  border: 1px solid #dce6ed;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #315e7b;
+  font-size: 12px;
+}
+
+.presentation {
+  width: min(1200px, 92%);
+  margin: 30px auto;
+  flex: 1;
+  background: white;
+  border-radius: 15px;
+  padding: 38px 5%;
+  box-shadow: 0 8px 35px #254a6510;
+  position: relative;
+  overflow: hidden;
+  min-height: 580px;
+}
+
+.slide-header { position: relative; margin-bottom: 32px; }
+.eyebrow, .section-label, .card-label {
+  color: #4585ad;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.header-line {
+  width: 55px;
+  height: 3px;
+  background: #2e83b9;
+  margin: 15px 0;
+}
+.section-label { margin-bottom: 9px; }
+.slide-header h1 {
+  font-size: clamp(27px, 4vw, 43px);
+  color: #174f78;
+  margin: 0;
+  letter-spacing: -1.3px;
+}
+.subtitle { color: #7c95a8; font-size: 14px; }
+.slide-number {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 12px;
+  color: #91a9b9;
+}
+.slide-body { width: 100%; }
+.grid { display: grid; gap: 16px; }
+.info-grid { grid-template-columns: repeat(4, 1fr); }
+.two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.card {
+  background: #f5f9fc;
+  border: 1px solid #e4edf4;
+  border-radius: 12px;
+  padding: 22px;
+}
+.card h2 { color: #17557f; font-size: 23px; margin: 10px 0 16px; }
+.card h3 { font-size: 16px; color: #204f70; line-height: 1.4; }
+.card p { color: #647f93; font-size: 13px; line-height: 1.8; }
+.mini-line { height: 3px; width: 35px; background: #55a3d0; margin-top: 15px; }
+
+.feature-card { min-height: 290px; padding: 35px; }
+.feature-card p { font-size: 15px; }
+.blue-card { background: #e8f4fc; }
+.number { font-size: 35px; font-weight: 800; color: #c1deef; }
+
+.objective-list { display: grid; gap: 12px; }
+.objective {
+  display: flex; align-items: center; gap: 20px;
+  padding: 18px 22px; background: #f6f9fc;
+}
+.objective-number { color: #2780b3; font-weight: 800; font-size: 18px; }
+.objective p { flex: 1; margin: 0; color: #46667e; }
+.arrow { color: #3988b7; font-size: 22px; }
+
+.large-card { min-height: 340px; }
+.illustration-icon {
+  width: 65px; height: 65px; border-radius: 15px;
+  display: grid; place-items: center; color: white;
+  background: #2678a9; font-size: 23px; font-weight: bold;
+}
+.check-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; color: #527187; font-size: 13px;
+  line-height: 1.5; border-bottom: 1px solid #e8eff4;
+}
+.check-item span { color: #2182b6; font-weight: 800; }
+
+.list-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 0; border-bottom: 1px solid #e5edf3;
+  color: #56748a; font-size: 12px; line-height: 1.5;
+}
+.list-row span { color: #3188b7; font-weight: bold; }
+
+.semester-tabs { display: flex; gap: 9px; margin-bottom: 16px; flex-wrap: wrap; }
+.semester-tab {
+  background: #f0f5f8; border: 1px solid #e0eaf0;
+  padding: 12px 17px; border-radius: 8px; color: #55768e;
+}
+.semester-tab.active { background: #17618f; color: white; border-color: #17618f; }
+.semester-content { padding: 28px; }
+.semester-heading { display: flex; justify-content: space-between; align-items: center; }
+.semester-heading h2 { font-size: 26px; }
+.semester-count { color: #4c8bb3; font-size: 12px; }
+.subject-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.subject {
+  background: white; border: 1px solid #e3edf4;
+  border-radius: 9px; padding: 18px;
+  display: flex; gap: 15px; align-items: center;
+  color: #355c76; font-size: 13px;
+}
+.subject span { color: #5a9bc4; font-weight: 800; }
+.semester-navigation { display: flex; justify-content: space-between; margin-top: 22px; }
+.semester-navigation button {
+  background: transparent; border: 0; color: #2676a6;
+  padding: 10px;
+}
+button:disabled { opacity: .35; cursor: not-allowed; }
+.small-note { font-size: 10px !important; color: #94a9b8 !important; }
+
+.teachers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.teacher { display: flex; align-items: center; gap: 14px; padding: 13px; }
+.teacher-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #dceef9; color: #2473a3;
+  display: grid; place-items: center; font-weight: bold;
+}
+.teacher strong { font-size: 12px; color: #315c78; }
+.teacher p { font-size: 10px; margin: 5px 0 0; }
+
+.community-layout { display: grid; grid-template-columns: .7fr 1.7fr; gap: 20px; }
+.stat-card { background: #eaf5fc; }
+.big-number { display: block; font-size: 85px; color: #17618f; margin: 35px 0; }
+.chart { height: 225px; display: flex; align-items: flex-end; gap: 12px; padding: 15px 5px 0; }
+.bar-column { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.bar {
+  width: min(28px, 80%);
+  background: linear-gradient(180deg, #65b2dc, #17618f);
+  border-radius: 5px 5px 0 0;
+  min-height: 5px;
+}
+.bar-value, .bar-year { font-size: 10px; color: #6d8ca2; }
+
+.group-highlight { background: #e9f5fc; }
+.group-symbol {
+  width: 85px; height: 85px; border-radius: 50%;
+  background: #17618f; color: white; display: grid;
+  place-items: center; font-size: 48px; font-weight: 800;
+  margin: 25px 0;
+}
+.group-stats { display: flex; gap: 35px; margin-top: 25px; }
+.group-stats strong, .group-stats span { display: block; }
+.group-stats strong { font-size: 28px; color: #17618f; }
+.group-stats span { font-size: 10px; color: #718da1; }
+
+.research-card { min-height: 350px; }
+.topic-list { margin-top: 18px; }
+.topic-list div { font-size: 12px; color: #56748a; padding: 8px 0; border-bottom: 1px solid #e4edf3; }
+
+.cover {
+  min-height: 520px; display: grid;
+  grid-template-columns: 1.2fr .8fr; align-items: center;
+  position: relative;
+}
+.cover-content { position: relative; z-index: 2; }
+.cover-line { width: 70px; height: 4px; background: #2482b5; margin: 25px 0; }
+.cover-pre { color: #70a4c4; font-size: 10px; letter-spacing: 2px; }
+.cover h1 {
+  font-size: clamp(35px, 5vw, 67px); line-height: 1.05;
+  color: #174f78; letter-spacing: -2px;
+}
+.cover h1 span { color: #4d9ac7; }
+.cover-description { max-width: 390px; color: #6c879b; line-height: 1.7; }
+.cover-footer {
+  display: flex; gap: 35px; margin-top: 65px;
+  color: #7993a7; font-size: 9px; letter-spacing: 1px;
+}
+.cover-art { min-height: 390px; position: relative; display: grid; place-items: center; }
+.orbit {
+  position: absolute; border: 1px solid #b9d7e9;
+  border-radius: 50%; transform: rotate(-30deg);
+}
+.orbit-one { width: 300px; height: 190px; }
+.orbit-two { width: 260px; height: 340px; transform: rotate(35deg); }
+.orbit-three { width: 340px; height: 340px; border-style: dashed; }
+.central-node {
+  width: 135px; height: 135px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  background: linear-gradient(140deg, #3c9bc9, #14527f);
+  color: white; font-size: 23px; font-weight: 800;
+  box-shadow: 0 15px 45px #17618f40;
+}
+.node {
+  position: absolute; border-radius: 50%; background: white;
+  color: #2478a7; border: 1px solid #c4ddeb;
+  width: 52px; height: 52px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; box-shadow: 0 5px 15px #234b6412;
+}
+.node-one { top: 35px; right: 65px; }
+.node-two { bottom: 45px; right: 25px; }
+.node-three { top: 120px; left: 5px; }
+.node-four { bottom: 45px; left: 40px; font-size: 25px; }
+
+.closing {
+  min-height: 490px; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start; position: relative;
+}
+.closing h1 { font-size: clamp(42px, 6vw, 72px); color: #17527c; line-height: 1.05; }
+.closing p { max-width: 470px; color: #68879b; line-height: 1.7; }
+.closing strong { font-size: 11px; letter-spacing: 1.5px; color: #347ca7; }
+.closing-decoration {
+  position: absolute; right: 0; bottom: 15px;
+  font-size: clamp(100px, 20vw, 230px);
+  color: #eef6fb; font-weight: 900; z-index: 0;
+}
+.closing > *:not(.closing-decoration) { position: relative; z-index: 1; }
+
+.controls {
+  width: min(1100px, 90%); margin: 0 auto 25px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
+}
+.controls > button {
+  background: #17618f; color: white; border: 0;
+  padding: 13px 20px; border-radius: 8px; font-size: 12px;
+}
+.progress-area { width: min(360px, 40%); }
+.progress-label { display: flex; justify-content: space-between; font-size: 10px; color: #6f8ba0; margin-bottom: 7px; }
+.progress-track { height: 5px; background: #d5e2eb; border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: #247eae; transition: width .3s ease; }
+
+.menu-panel {
+  position: fixed; right: 4%; top: 85px; width: min(360px, 90vw);
+  background: white; z-index: 20; border-radius: 12px;
+  padding: 18px; box-shadow: 0 15px 50px #183b5530;
+  max-height: 80vh; overflow: auto;
+}
+.menu-title { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #377ba4; margin-bottom: 12px; }
+.menu-title button { border: 0; background: transparent; }
+.menu-item {
+  width: 100%; display: flex; text-align: left; gap: 12px;
+  padding: 12px; border: 0; background: white; color: #45677e;
+  border-radius: 7px; font-size: 12px;
+}
+.menu-item span { color: #5b9bc0; font-weight: bold; }
+.menu-item.selected { background: #eaf5fb; color: #17618f; }
+
+@media (max-width: 750px) {
+  .presentation { padding: 25px 5%; margin: 15px auto; min-height: 650px; }
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-columns, .community-layout { grid-template-columns: 1fr; }
+  .teachers-grid { grid-template-columns: 1fr; }
+  .cover { grid-template-columns: 1fr; }
+  .cover-art { min-height: 250px; transform: scale(.8); }
+  .cover-footer { margin-top: 35px; flex-wrap: wrap; }
+  .top-actions button span { display: none; }
+  .brand strong { font-size: 9px; }
+  .subject-grid { grid-template-columns: 1fr; }
+  .chart { gap: 5px; }
+  .bar-year, .bar-value { font-size: 8px; }
+  .controls > button { padding: 12px; font-size: 10px; }
+  .progress-area { width: 30%; }
+}
+`;
