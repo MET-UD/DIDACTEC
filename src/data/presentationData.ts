@@ -116,8 +116,8 @@ export const slides: SlideMeta[] = [
     type: "projects",
   },
   {
-    section: "7. Productos y producción académica",
-    title: "Productos y producción académica",
+    section: "7. Productos y producción académica destacada",
+    title: "Productos y producción académica destacada",
     subtitle: "Tipologías registradas y selección de resultados identificados",
     type: "products",
   },
@@ -169,7 +169,7 @@ export const contentMenu: MenuSection[] = [
   },
   {
     code: "7.",
-    label: "Productos y producción académica",
+    label: "Productos y producción académica destacada",
     slideIndex: 7,
     endSlideIndex: 7,
   },
