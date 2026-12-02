@@ -205,7 +205,6 @@ export const identificationData = {
     { label: "Año de formación en GrupLAC", value: "2002" },
     { label: "Conformación histórica citada por la Maestría", value: "1999" },
     { label: "Responsable identificada", value: "Ruth Molina Vásquez" },
-    { label: "Área", value: "Ciencias Sociales" },
     { label: "Gran área", value: "Ciencias de la Educación" },
     {
       label: "Categoría reportada",

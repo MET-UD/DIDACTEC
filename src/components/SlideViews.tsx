@@ -101,7 +101,7 @@ function IdentificationSlide() {
           <div
             key={item.label}
             className={`bg-[#F7F8FA] border border-[#E2E6EC] rounded-xl px-4 py-3.5 flex flex-col justify-between ${
-              item.wide ? "sm:col-span-2 lg:col-span-3" : ""
+              item.wide ? "sm:col-span-2 lg:col-span-4" : ""
             }`}
           >
             <span className="text-[11px] font-semibold tracking-[0.04em] text-[#64748B]">
