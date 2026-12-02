@@ -7,11 +7,7 @@ export type SlideType =
   | "direction"
   | "projects"
   | "products"
-  | "training"
-  | "portal"
-  | "articulation"
-  | "conclusions"
-  | "sources";
+  | "training";
 
 export interface SlideMeta {
   section: string;
@@ -33,11 +29,17 @@ export interface IdentificationField {
   wide?: boolean;
 }
 
+export interface ResearchTopic {
+  title: string;
+  description: string;
+}
+
 export interface ResearchLineItem {
   code: string;
   title: string;
-  description: string;
-  topics: string[];
+  description?: string;
+  topics?: ResearchTopic[];
+  videoUrl?: string;
 }
 
 export interface CurrentMember {
@@ -48,18 +50,14 @@ export interface CurrentMember {
 
 export interface HistoricalMember {
   name: string;
-  period: string;
+  startDate: string;
+  status: string;
 }
 
 export interface ProjectItem {
   period: string;
   title: string;
   researchers: string;
-}
-
-export interface ProjectStage {
-  period: string;
-  summary: string;
 }
 
 export interface ProductItem {
@@ -71,16 +69,6 @@ export interface ProductItem {
 export interface BookItem {
   title: string;
   authors: string;
-}
-
-export interface ArticulationRow {
-  component: string;
-  contribution: string;
-}
-
-export interface SourceLink {
-  title: string;
-  url: string;
 }
 
 export const slides: SlideMeta[] = [
@@ -117,14 +105,14 @@ export const slides: SlideMeta[] = [
   },
   {
     section: "5. Dirección académica",
-    title: "Dirección académica: Ruth Molina Vásquez",
+    title: "Dirección académica",
     subtitle: "Formación reportada y líneas de trabajo articuladas",
     type: "direction",
   },
   {
     section: "6. Proyectos de investigación destacados",
     title: "Proyectos de investigación destacados",
-    subtitle: "Ejemplos representativos por periodo y lectura por etapas",
+    subtitle: "Ejemplos representativos por periodo",
     type: "projects",
   },
   {
@@ -139,30 +127,6 @@ export const slides: SlideMeta[] = [
     subtitle:
       "Participación en Especialización y Maestría en Educación en Tecnología",
     type: "training",
-  },
-  {
-    section: "9. Portal institucional",
-    title: "Estado de la información de proyectos",
-    subtitle: "Revisión del portal DIDACTEC y requerimientos de actualización",
-    type: "portal",
-  },
-  {
-    section: "10. Relación con la Maestría",
-    title: "Relación con la Maestría en Educación en Tecnología",
-    subtitle: "Articulación entre grupo de investigación, programa y comunidad",
-    type: "articulation",
-  },
-  {
-    section: "11. Conclusiones y recomendaciones",
-    title: "Conclusiones y recomendaciones",
-    subtitle: "Síntesis de trayectoria y acciones sugeridas de verificación",
-    type: "conclusions",
-  },
-  {
-    section: "Fuentes institucionales",
-    title: "Fuentes institucionales y enlaces de consulta",
-    subtitle: "Portales, fichas oficiales y registros públicos consultados",
-    type: "sources",
   },
 ];
 
@@ -193,7 +157,7 @@ export const contentMenu: MenuSection[] = [
   },
   {
     code: "5.",
-    label: "Dirección académica: Ruth Molina Vásquez",
+    label: "Dirección académica",
     slideIndex: 5,
     endSlideIndex: 5,
   },
@@ -214,30 +178,6 @@ export const contentMenu: MenuSection[] = [
     label: "Formación investigativa y trabajos de grado",
     slideIndex: 8,
     endSlideIndex: 8,
-  },
-  {
-    code: "9.",
-    label: "Portal institucional: estado de la información",
-    slideIndex: 9,
-    endSlideIndex: 9,
-  },
-  {
-    code: "10.",
-    label: "Relación con la Maestría en Educación en Tecnología",
-    slideIndex: 10,
-    endSlideIndex: 10,
-  },
-  {
-    code: "11.",
-    label: "Conclusiones y recomendaciones",
-    slideIndex: 11,
-    endSlideIndex: 11,
-  },
-  {
-    code: "12.",
-    label: "Fuentes institucionales y enlaces de consulta",
-    slideIndex: 12,
-    endSlideIndex: 12,
   },
 ];
 
@@ -269,11 +209,10 @@ export const identificationData = {
     { label: "Gran área", value: "Ciencias de la Educación" },
     {
       label: "Categoría reportada",
-      value: "A – convocatoria Minciencias 2024, según la página de la Maestría",
+      value: "A – convocatoria Minciencias 2024",
       wide: true,
     },
   ] satisfies IdentificationField[],
-  note: "La fecha de conformación institucional (1999) y la fecha de formación registrada en GrupLAC (2002) se conservan como referencias diferentes. La categoría A se atribuye a la convocatoria 2024 según la información institucional consultada; para una certificación formal debe descargarse el resultado oficial de Minciencias.",
 };
 
 export const identityData = {
@@ -294,43 +233,84 @@ export const researchData = {
   lines: [
     {
       code: "3.1",
-      title: "Didáctica de la Tecnología",
+      title: "DIDÁCTICA DE LA TECNOLOGÍA",
       description:
-        "Estudia los procesos de enseñanza y aprendizaje de la tecnología, las estrategias didácticas, los modelos pedagógicos y el desarrollo de actividades tecnológicas escolares.",
+        "La línea de investigación en Didáctica de la Tecnología tiene como objetivo ahondar en la teoría, formulación, aplicación, gestión y evaluación de estrategias didácticas diseñadas para facilitar los procesos de enseñanza y aprendizaje de la tecnología dentro del aula. Esta, se centra en el estudio de problemáticas vinculadas a los procesos, modelos, enfoques y tendencias de la pedagogía de la tecnología. El aspecto central es la reflexión sobre cómo gestionar la formación de un conocimiento tecnológico, el cual es entendido como un área sui generis de las ciencias de lo artificial.",
       topics: [
-        "Diseño de actividades tecnológicas escolares.",
-        "Modelos pedagógicos y materiales didácticos.",
-        "Ambientes de aprendizaje.",
-        "Formación de docentes de tecnología.",
+        {
+          title: "Construcción de Actividades Tecnológicas Escolares (ATE)",
+          description:
+            "Se centra en el desarrollo de actividades que facilitan el aprendizaje de conceptos, actitudes y competencias o habilidades específicas relacionadas con la tecnología.",
+        },
+        {
+          title:
+            "Didácticas específicas para la enseñanza y el aprendizaje de la educación en tecnología",
+          description:
+            "Se enfoca en estrategias específicas como el diseño, la metodología proyectual y las estrategias de Ciencia, Tecnología y Sociedad (CTS).",
+        },
+        {
+          title: "Desarrollo del pensamiento tecnológico y computacional",
+          description:
+            "Aborda el estudio y la aplicación de procesos de pensamiento estructurado desde una perspectiva técnica y funcional.",
+        },
+        {
+          title: "Robótica educativa",
+          description:
+            "Involucra el diseño, construcción y programación de robots como herramientas mediadoras en el proceso de enseñanza.",
+        },
+        {
+          title: "STEM",
+          description:
+            "Busca desarrollar el pensamiento crítico en los estudiantes mediante la integración de las áreas de ciencias, tecnología, ingeniería y matemáticas.",
+        },
       ],
     },
     {
       code: "3.2",
-      title: "Educación en Tecnología en Medios Virtuales",
+      title: "EDUCACIÓN EN MEDIOS VIRTUALES",
       description:
-        "Se enfoca en procesos educativos mediados por tecnologías digitales y ambientes virtuales.",
+        "La línea de investigación en Educación en medios virtuales tiene como objetivo ahondar en los procesos educativos realizados en y con tecnología, apoyándose específicamente en medios virtuales y sistemas de e-learning. Esta, busca plantear las problemáticas y retos que surgen en torno al uso de estas tecnologías, con el fin de proponer estrategias pedagógicas y didácticas pertinentes, desarrollar objetos virtuales para su implementación y evaluar el impacto que generan en el aprendizaje y la construcción del conocimiento. En esta, se reflexiona sobre la mediación de las tecnologías digitales en diversas áreas del conocimiento y niveles de formación, aprovechando su naturaleza interactiva, hipermedia y de conectividad.",
       topics: [
-        "Redes y entornos virtuales de aprendizaje.",
-        "Objetos virtuales de aprendizaje y recursos digitales.",
-        "E-learning y formación docente virtual.",
-        "Aprendizaje colaborativo y mediación tecnológica.",
+        {
+          title: "Aprendizajes en red, educación en red y redes de conocimiento",
+          description:
+            "Se basa en el estudio de elementos pedagógicos y didácticas emergentes para favorecer la construcción de aprendizajes y la gestión del conocimiento (reproducción, creación e intercambio) dentro de comunidades que habitan redes humanas y tecnológicas.",
+        },
+        {
+          title:
+            "Diseño, desarrollo y evaluación de entornos tecnológicos innovadores",
+          description:
+            "Se enfoca en la creación y valoración de recursos educativos digitales, objetos y entornos virtuales de formación, así como ecosistemas y entornos personalizados de aprendizaje.",
+        },
+        {
+          title: "Educación virtual, metodologías y gestión de calidad",
+          description:
+            "Aborda el diseño, la implementación y el estudio de impacto de propuestas metodológicas y didácticas para la educación virtual, analizando criterios de calidad desde dimensiones pedagógicas, comunicativas, técnicas, administrativas y de contenido.",
+        },
+        {
+          title: "Integración de la Inteligencia Artificial (IA) en educación",
+          description:
+            "Busca transformar los procesos pedagógicos y curriculares mediante el uso de tecnologías de IA incluyendo el desarrollo de rutas de aprendizaje personalizadas, el diseño didáctico de materiales, recursos, evaluación, sistematización y apoyo a procesos de investigación.",
+        },
+        {
+          title: "Inclusión, accesibilidad y equidad digital",
+          description:
+            "Promueve el cierre de brechas digitales y brindar apoyo a poblaciones vulnerables y personas con diversidad funcional, centrado en el estudio del aprendizaje inclusivo, la accesibilidad, la privacidad y la seguridad de datos en experiencias con comunidades diversas.",
+        },
+        {
+          title: "Violencia en la red y seguridad",
+          description:
+            "Formula estrategias de prevención dentro del contexto escolar frente a los riesgos del entorno digital desde las problemáticas como el ciberbullying, grooming, sextorsión y violencia digital, además del impacto en la salud mental derivado del consumo excesivo de redes.",
+        },
       ],
     },
     {
-      code: "3.3",
-      title: "Educación y Tecnología",
-      description:
-        "Aborda las relaciones entre tecnología, sociedad, cultura y educación.",
-      topics: [
-        "Cultura y apropiación social de las tecnologías.",
-        "Currículo para la Educación en Tecnología.",
-        "Políticas educativas y tecnológicas.",
-        "Relaciones entre ciencia, tecnología y sociedad.",
-      ],
+      code: "video",
+      title: "EDUCAR EN Y CON TECNOLOGÍA",
+      videoUrl:
+        "https://www.youtube.com/embed/NJF5H8A_ydo?si=NuzUVk4TPAYMfpng",
     },
   ] satisfies ResearchLineItem[],
-  historicalNote:
-    "En documentos históricos aparecen también áreas de trabajo como diseño de materiales didácticos, diseño de ambientes de aprendizaje, actividades tecnológicas escolares y formación docente. Estas ayudan a comprender la evolución temática, pero no deben confundirse con la denominación de las tres líneas principales.",
 };
 
 export const membersData = {
@@ -363,26 +343,124 @@ export const membersData = {
     },
   ] satisfies CurrentMember[],
   historical: [
-    { name: "Alexandra Sashenka Pérez Santos", period: "2013–2015" },
-    { name: "Álvaro Vergara Pinilla", period: "2013–2014" },
-    { name: "Andrés Castellanos Melo", period: "2009–2012" },
-    { name: "Carlos Eduardo Sánchez Muñoz", period: "2014" },
-    { name: "Elkin Adolfo Vera Rey", period: "2012–2015" },
-    { name: "Johanna Andrea Ruiz Anzola", period: "2009–2012" },
-    { name: "Juan Gabriel Sepúlveda Sánchez", period: "2019" },
-    { name: "Liliana Cadena Montenegro", period: "2017–2018" },
-    { name: "Lucero Muñoz Garzón", period: "2009–2011" },
-    { name: "Lugdy Patricia Álvarez Reyes", period: "2017–2019" },
-    { name: "Myriam Varón Garzón", period: "2008–2010" },
-    { name: "Nelson Otálora Porras", period: "2002–2013" },
-    { name: "Paula Bravo Neira", period: "2017–2019" },
-    { name: "Ricardo Lugo Larrotta", period: "2008–2012" },
-    { name: "Widman Said Valbuena Buitrago", period: "2008–2010" },
-    { name: "Yaneth Patricia Caviativa Castro", period: "2012–2014" },
-    { name: "Patricia Téllez López", period: "2017–2019" },
+    { name: "Ruth Molina Vasquez", startDate: "1/08/03", status: "Director de grupo" },
+    { name: "Antonio Quintana Ramirez", startDate: "1/01/15", status: "Rol de profesor" },
+    { name: "Jhon Alexander Pulido Varela", startDate: "22/09/22", status: "Rol de profesor" },
+    { name: "Jonh Jairo Paez Rodriguez", startDate: "1/08/11", status: "Rol de profesor" },
+    { name: "Juan Camilo Cobos Caicedo", startDate: "17/02/21", status: "Rol de profesor" },
+    { name: "Oscar Jardey Suarez", startDate: "4/02/19", status: "Rol de profesor" },
+    { name: "Sergio Ramiro Briceño Castañeda", startDate: "3/01/05", status: "Rol de profesor" },
+    { name: "Nelson Otalora Porras", startDate: "3/01/00", status: "Investigador invitado" },
+    { name: "Lizeth Milena Cepeda Dueñas", startDate: "5/08/24", status: "Asesor Externo Internacional" },
+    { name: "Doris Patricia Mora Marín", startDate: "1/07/25", status: "Invitado" },
+    { name: "Andres Felipe Correa Espitia", startDate: "1/02/23", status: "Egresado" },
+    { name: "Body Ericka Camargo Castiblanco", startDate: "3/08/20", status: "Egresado" },
+    { name: "Carlos René Bernal Bernal", startDate: "1/02/23", status: "Egresado" },
+    { name: "Cesar Miguel Guacaneme Sisa", startDate: "1/02/16", status: "Egresado" },
+    { name: "Claudia Johanna Pinto Moreno", startDate: "1/02/23", status: "Egresado" },
+    { name: "Cristian Arcangel Ardila Amado", startDate: "1/08/23", status: "Egresado" },
+    { name: "David Orlando Aguirre Franco", startDate: "3/02/20", status: "Egresado" },
+    { name: "Deisy Yulie Salazar Peña", startDate: "1/08/23", status: "Egresado" },
+    { name: "Edwin Leonardo Poveda Villanueva", startDate: "1/02/22", status: "Egresado" },
+    { name: "Gina Paola Bautista Dueñas", startDate: "1/02/23", status: "Egresado" },
+    { name: "Ingrid Paola Cabezas Tenorio", startDate: "7/02/24", status: "Egresado" },
+    { name: "Ivone Alexandra Castelblanco Montañez", startDate: "1/02/22", status: "Egresado" },
+    { name: "Juan Camilo Garzón Cuevas", startDate: "7/01/25", status: "Egresado" },
+    { name: "Juan Sebastian Luna Poloche", startDate: "2/02/23", status: "Egresado" },
+    { name: "Lady Viviana Sánchez Herrera", startDate: "21/11/23", status: "Egresado" },
+    { name: "Laura Carolina Parra Guerrero", startDate: "1/08/23", status: "Egresado" },
+    { name: "Liliana Concepcion Cadena Montenegro", startDate: "1/07/10", status: "Egresado" },
+    { name: "Luis Alfonso Arias Suarez", startDate: "1/08/23", status: "Egresado" },
+    { name: "Miguel Angel Roncancio Herrera", startDate: "1/08/23", status: "Egresado" },
+    { name: "Myriam Del Socorro Sepulveda Ruiz", startDate: "4/08/23", status: "Egresado" },
+    { name: "Oscar Díaz Espitia", startDate: "1/02/23", status: "Egresado" },
+    { name: "Patricia Tellez Lopez", startDate: "5/08/13", status: "Egresado" },
+    { name: "Ruben Dario Giraldo Díaz", startDate: "1/02/23", status: "Egresado" },
+    { name: "Sandra Catalina Sanchez Gutierrez", startDate: "1/02/23", status: "Egresado" },
+    { name: "Sandra Jannethe Cárdenas Carrillo", startDate: "4/08/23", status: "Egresado" },
+    { name: "Adriana Milena Patarroyo Castiblanco", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Alba Juliana Chacón Naranjo", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Alejandro Guerra Gonzalez", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Alexander Villamarin Gonzalez", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Alisson Jeraldinne Rodriguez Giraldo", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Ana Elizabeth Jimenez Gil", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Andrea Julyet Angarita Triana", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Andrea Katherine Nova Prieto", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Andrea Paola Beltran Arias", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Angela Maria Arias Omaña", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Angelica Maria Jimenez Gil", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Angie Paola Silva Castro", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Arley Santiago Rodriguez Fandiño", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Beisy Yurani Ende Roa", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Camila Andrea Gualdria Sandoval", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Carlos Alberto Mora Mata", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Carlos Javier Romero Arias", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Carol Jineth Moreno Muñoz", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Carol Ximena Bolanos Prieto", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Charles Humberto Quintero Castro", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Claudia Patricia Naranjo Tovar", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Cortés Edith", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Daniel Felipe Pulido Palomino", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Daniel Julian Rico Coca", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Daniela Lemus Ruiz", startDate: "1/08/25", status: "Estudiante" },
+    { name: "David Sebastian Cardenas Buitrago", startDate: "7/01/25", status: "Estudiante" },
+    { name: "Delia Esperanza Manrique Montenegro", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Dennys Jinelya García Ruiz", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Diana Carolina Acevedo Garzón", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Diana Isabel Naranjo Gómez", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Diego Alejandro Sanchez Ramirez", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Diego Fernando Escobar Salamanca", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Dilma Liz Ruiz Rojas", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Duver David Daza Salgado", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Edna Esperanza Quiñones Carranza", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Eduardo Sneyder Mendivelso Toledo", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Edwin Enrique Bohórquez Mejía", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Flor Angela Gamez Cercado", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Ingrid Carolina Sierra Guarin", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Jaider Sebastian Moreno Quintero", startDate: "14/05/26", status: "Estudiante" },
+    { name: "Jairo Enrrique Tuta Diaz", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Janna Marcela Pushaina Ochoa", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Jose Daniel Monroy Serrano", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Juan David Lopez Baquero", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Juan Pablo Martinez Delgado", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Julián Danilo Rodríguez Pulido", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Julieth Daniela Vallejo Rincon", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Karen Daniela Tamayo Ibañez", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Lady Alexandra Tovar Altuzarra", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Laura Cristina Diaz Castillo", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Laura Fernanda Aguilera Mulfo", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Laura Nataly Villanueva Rojas", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Leandro Pimentel Escobar", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Leidy Marcela Martínez Bejarano", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Leydy Carolina Urrea Diaz", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Luz Esperanza Navarro Torres", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Luz Mayerly Amaya Romero", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Maria Alejandra Cuadros Cetina", startDate: "1/08/25", status: "Estudiante" },
+    { name: "María Angélica Flórez Quito", startDate: "3/02/25", status: "Estudiante" },
+    { name: "Maria Isabel Alfonso Sosa", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Mercedes Del Sol Becerra Santos", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Monica Adriana Barrera Guarin", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Neidy Yesenia Mancipe Cifuentes", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Nelson Martínez González", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Nestor Andres Paipa Castro", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Pardo Javier Mauricio Adames", startDate: "7/02/24", status: "Estudiante" },
+    { name: "Raul Alfredo Salinas Perilla", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Sandra Milena Agudelo Gonzalez", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Senayda González Bello", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Sindy Lorena Gil Muñoz", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Tania Valentina Alarcon Camacho", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Victor Ardila Bayona", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Vivian Daniela Romero Arevalo", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Wendy Nicole Ascencio Leon", startDate: "1/08/25", status: "Estudiante" },
+    { name: "William Camilo Rodriguez Mejia", startDate: "6/02/24", status: "Estudiante" },
+    { name: "William Segundo Royet Lara", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Willian Andres Salcedo Espejo", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Yeimmy Gisel Lopez Silva", startDate: "5/08/24", status: "Estudiante" },
+    { name: "Yeimy Paola Cuervo García", startDate: "4/08/23", status: "Estudiante" },
+    { name: "Yenny Milena Fonseca Kreutis", startDate: "1/08/25", status: "Estudiante" },
+    { name: "Yenny Paola Chacon Peña", startDate: "6/02/24", status: "Estudiante" },
+    { name: "Yurem Daniela Galvis Robles", startDate: "1/08/25", status: "Estudiante" },
   ] satisfies HistoricalMember[],
-  footerNote:
-    "El listado se limita a los nombres visibles en los registros consultados y no debe presentarse como nómina completa ni como directorio oficial actualizado. La coordinación puede confirmar altas, retiros y adscripciones recientes.",
 };
 
 export const directionData = {
@@ -411,6 +489,18 @@ export const projectsData = {
     "Los registros históricos de GrupLAC permiten identificar proyectos de diferentes periodos. La tabla presenta ejemplos representativos, no un inventario exhaustivo ni una certificación de que todos continúen activos.",
   projects: [
     {
+      period: "2004",
+      title:
+        "Conformación de Redes Virtuales de Aprendizaje Entre Maestros de Educación Media y Básica",
+      researchers: "Ruth Molina Vásquez",
+    },
+    {
+      period: "2006",
+      title:
+        "Estrategias Metodológicas para la Consolidación de Redes Virtuales de Aprendizaje",
+      researchers: "Ruth Molina Vásquez",
+    },
+    {
       period: "2007–2008",
       title:
         "Computador portátil en el espacio escolar: experiencia en Castilla la Nueva",
@@ -434,6 +524,12 @@ export const projectsData = {
       title:
         "Observatorio Nacional de uso y apropiación de tecnologías móviles en la escuela",
       researchers: "Ruth Molina y Sergio Briceño",
+    },
+    {
+      period: "2010",
+      title:
+        "Construcción de Conocimiento Escolar sobre el Concepto de Tecnología en una Red Virtual de Aprendizaje",
+      researchers: "Ruth Molina Vásquez",
     },
     {
       period: "2010–2011",
@@ -477,29 +573,13 @@ export const projectsData = {
       researchers:
         "Antonio Quintana, Patricia Téllez y John Jairo Páez, entre otros",
     },
+    {
+      period: "2019",
+      title:
+        "Gestión de Calidad en la Educación Postgradual con Metodología Virtual",
+      researchers: "Ruth Molina Vásquez",
+    },
   ] satisfies ProjectItem[],
-  stages: [
-    {
-      period: "2002–2009",
-      summary:
-        "incorporación de computadores, internet y tecnologías móviles en la escuela; redes virtuales y formación docente.",
-    },
-    {
-      period: "2010–2014",
-      summary:
-        "educación virtual, estados del arte, currículo, apropiación tecnológica y construcción del conocimiento sobre tecnología.",
-    },
-    {
-      period: "2015–2019",
-      summary:
-        "conocimiento tecnológico-didáctico, diversidad, robótica educativa, sostenibilidad y formación de profesores.",
-    },
-    {
-      period: "Etapa reciente",
-      summary:
-        "se identifican como campos de interés la mediación digital y las nuevas perspectivas tecnológicas; cada iniciativa debe verificarse en una ficha de proyecto vigente antes de atribuirla formalmente al grupo.",
-    },
-  ] satisfies ProjectStage[],
 };
 
 export const productsData = {
@@ -601,7 +681,6 @@ export const productsData = {
       authors: "Ruth Molina Vásquez",
     },
   ] satisfies BookItem[],
-  note: "Los ejemplos anteriores son una selección de productos identificados en los registros consultados. Para publicar métricas de producción, cuartiles, citaciones o conteos totales, se requiere descargar la ficha vigente de GrupLAC y aplicar una fecha de corte explícita.",
 };
 
 export const trainingData = {
@@ -616,94 +695,4 @@ export const trainingData = {
     "Construcción del concepto de tecnología.",
     "Recursos y estrategias para apoyar el aprendizaje.",
   ],
-  closing:
-    "Esta actividad conecta la investigación del grupo con problemas concretos de instituciones educativas y con la formación de docentes capaces de diseñar y evaluar propuestas.",
 };
-
-export const portalStatusData = {
-  paragraphs: [
-    "El portal DIDACTEC compartido contiene una sección de proyectos, pero las fichas visibles presentan textos genéricos o de ejemplo, con referencias de años 2023 y 2024. Por ello, no es adecuado utilizar esas descripciones como fichas oficiales ni como evidencia suficiente de proyectos vigentes.",
-    "Para reconstruir el portafolio histórico se utilizaron los registros de GrupLAC y las referencias institucionales disponibles. Se recomienda solicitar a la coordinación del grupo un listado actualizado con nombre del proyecto, código, investigador principal, vigencia, financiación, productos y estado.",
-  ],
-  requiredFields: [
-    "Nombre del proyecto",
-    "Código",
-    "Investigador principal",
-    "Vigencia",
-    "Financiación",
-    "Productos",
-    "Estado",
-  ],
-};
-
-export const articulationData = {
-  intro:
-    "DIDACTEC aporta el componente de investigación y producción de conocimiento que se articula con la Maestría. El programa proporciona formación avanzada, seminarios, profundización y tesis; el grupo aporta líneas, proyectos, experiencia investigativa y espacios de formación.",
-  rows: [
-    {
-      component: "DIDACTEC",
-      contribution:
-        "Investigación, proyectos, producción científica, redes académicas y formación investigativa.",
-    },
-    {
-      component: "Maestría",
-      contribution:
-        "Formación de magísteres, seminarios, profundización, tesis y participación en comunidades académicas.",
-    },
-    {
-      component: "Comunidad educativa",
-      contribution:
-        "Docentes, investigadores, estudiantes, egresados e instituciones que pueden beneficiarse de propuestas y resultados.",
-    },
-  ] satisfies ArticulationRow[],
-  closing:
-    "Esta articulación fortalece la investigación formativa, la innovación curricular, el diseño de estrategias didácticas, la mediación digital y la divulgación académica.",
-};
-
-export const conclusionsData = {
-  summary:
-    "DIDACTEC presenta una trayectoria relacionada con la consolidación del campo de Educación en Tecnología en la Universidad Distrital. Sus líneas abarcan la didáctica, la educación en medios virtuales y las relaciones entre educación y tecnología. Los proyectos históricos evidencian un tránsito desde la incorporación de computadores y redes hacia ambientes virtuales, conocimiento tecnológico-didáctico, robótica educativa, diversidad y sostenibilidad.",
-  recommendations: [
-    "Solicitar al grupo el listado certificado de integrantes actuales y sus roles.",
-    "Solicitar fichas técnicas de proyectos vigentes y finalizados, con códigos y fechas.",
-    "Descargar la producción GrupLAC actualizada para reportar cifras verificables.",
-    "Confirmar formalmente la categoría Minciencias y la fecha de corte del reconocimiento.",
-    "Diferenciar los proyectos históricos de las iniciativas actuales y de los temas de interés emergentes.",
-    "Conservar la distinción entre la fecha histórica de conformación y la fecha de registro en GrupLAC.",
-  ],
-};
-
-export const sourcesData: SourceLink[] = [
-  {
-    title: "Portal institucional DIDACTEC",
-    url: "https://pi.udistrital.edu.co/DIDACTEC/",
-  },
-  {
-    title: "Sección de proyectos DIDACTEC",
-    url: "https://pi.udistrital.edu.co/DIDACTEC/Proyectos",
-  },
-  {
-    title: "Producción GrupLAC en el portal DIDACTEC",
-    url: "https://pi.udistrital.edu.co/DIDACTEC/Produccion-gruplac",
-  },
-  {
-    title: "Ficha institucional SIGIIP – Grupo DIDACTEC",
-    url: "https://siciud.udistrital.edu.co/PGrupos/Ver/79",
-  },
-  {
-    title: "Registro GrupLAC – Minciencias",
-    url: "https://scienti.minciencias.gov.co/gruplac/jsp/visualiza/visualizagr.jsp?nro=00000000000935",
-  },
-  {
-    title: "Maestría en Educación en Tecnología – grupos de investigación",
-    url: "https://fciencias.udistrital.edu.co/maestria-educacion-en-tecnologia/index.php/investigacion/grupos",
-  },
-  {
-    title: "Portal de la Maestría en Educación en Tecnología",
-    url: "https://fciencias.udistrital.edu.co/maestria-educacion-en-tecnologia/index.php/",
-  },
-  {
-    title: "Línea de tiempo MET–EET compartida",
-    url: "https://linea-de-tiempo-met-eet-6tsw.vercel.app/",
-  },
-];
